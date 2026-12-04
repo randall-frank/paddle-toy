@@ -94,17 +94,18 @@ cap_thick = 3;
 /* [Hidden] */
 $fn = quality;
 
-// Use this to calibrate the M3 holes for a specific printer
-module M3_test_block() {
+// Use this to calibrate the M3 and axel holes for a specific printer
+module test_block() {
     difference() {
-        cube([35,5,10],center=false);
+        cube([40,8,5],center=false);
         union() {
-            translate([5,2.5,-1]) cylinder(h=12, d=2.5);
-            translate([10,2.5,-1]) cylinder(h=12, d=2.7);
-            translate([15,2.5,-1]) cylinder(h=12, d=2.9);
-            translate([20,2.5,-1]) cylinder(h=12, d=3.1);
-            translate([25,2.5,-1]) cylinder(h=12, d=3.3);
-            translate([30,2.5,-1]) cylinder(h=12, d=3.5);
+            translate([3,4,-1]) cylinder(h=12, d=2.7);
+            translate([7,4,-1]) cylinder(h=12, d=2.9);
+            translate([11,4,-1]) cylinder(h=12, d=3.1);
+            translate([15,4,-1]) cylinder(h=12, d=3.3);
+            translate([21,4,-1]) cylinder(h=12, d=5.05);
+            translate([28,4,-1]) cylinder(h=12, d=5.07);
+            translate([35,4,-1]) cylinder(h=12, d=5.10);
         }
     }
 }
@@ -305,3 +306,5 @@ union() {
         }
     }
 }
+
+translate([0,-20,0]) test_block();

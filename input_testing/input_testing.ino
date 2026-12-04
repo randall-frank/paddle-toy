@@ -46,24 +46,15 @@ void setup() {
   lastRawButtonState = debouncedButtonState;
   lastAngle = analogRead(ANALOG_PIN);
 
-// If the pushbutton is down for 3s on startup, save the current angle as the 'zero' position
-  startWait = millis();
-  while ((debouncedButtonState == LOW) && (millis() - startWait < 3000)) {
-    debouncedButtonState = digitalRead(BUTTON_PIN);
-    // Write the 'zero' points to the first 4 bytes of the EEPROM (PDL0 - 16bits, PDL1 - 16bits)
-    zeroAngle0 = analogRead(ANALOG_PIN);
-    zeroAngle1 = analogRead(ANALOG_PIN);
-    EEPROM.put(0, zeroAngle0);
-    EEPROM.put(2, zeroAngle1);
-
-    Serial.println("Angle zero values updated");
-  }
+  // Check to see if the 'zero' angles should be updated
+  check_zero_reset();
 
   // Read the 'zero' angle values
   EEPROM.get(0, zeroAngle0);
   EEPROM.get(2, zeroAngle1);
 
-  // In case the zero value was uninitialized, clamp it [0,1023]
+  // In case the zero value was uninitialized, 
+  // leagalize it by clamping to [0,1023]
   zeroAngle0 = zeroAngle0 & 0x03ff;
   zeroAngle1 = zeroAngle1 & 0x03ff;
 
@@ -119,4 +110,20 @@ void loop() {
 // Apply the zero offset and wrap it around 12bits [0,1023]
 int remap(int sensor, int zero) {
   return (sensor - zero) & 0x03ff;
+}
+
+void check_zero_reset() {
+// If the pushbutton is down for 3s on startup, save the current angle as the 'zero' position
+  int startT = millis();
+  while (millis() - startT < 3000) {
+    if (digitalRead(BUTTON_PIN) == HIGH) return;
+  }
+
+  // Write the 'zero' points to the first 4 bytes of the EEPROM (PDL0 - 16bits, PDL1 - 16bits)
+  zeroAngle0 = analogRead(ANALOG_PIN);
+  zeroAngle1 = analogRead(ANALOG_PIN);
+  EEPROM.put(0, zeroAngle0);
+  EEPROM.put(2, zeroAngle1);
+
+  Serial.println("Angle zero values updated");
 }

@@ -29,7 +29,7 @@ Tools used in this project:
 - draw.io used to create images/diagrams
 - Arduino IDE used to compile the source and program the micro-controller
 - OpenSCAD used to create the STL files for 3D printing
-- Logarithm, exponential, square root, power
+- `Arduino Joystick Library <https://github.com/MHeironimus/ArduinoJoystickLibrary>`_ by Matthew Heironimus 
 
 Design
 ------
@@ -75,12 +75,18 @@ Partlist
     needs to be removed.  With the resistor in place, the output on GP0 is PWM.  With it 
     removed, the output is an analog signal from [GND, VCC].
 
+Building
+~~~~~~~~
+
+Print the **paddletoy.stl** file for the enclosure (it can be regenerated using the **paddle.scad file** using OpenSCAD if needed).  Program the Arduino with the **paddletoy/paddletoy.ino** file.  Solder a few wires, put the enclosure together, and you're done!
+
+TODO
+
 
 Things To Do
 ~~~~~~~~~~~~
-- Write the joystick emulation code
-- Write the OpenSCAD code for the Design
-- Add a 'zeroing' mode that sets where 'zero' is for rotation
+- Rewrite the OpenSCAD code for design 2.0
+- Handle a second input pair in the Arduino code
 
 
 License
