@@ -15,7 +15,7 @@ PaddleToy
 
 Overview
 --------
-This is a very simple project to create a dual "paddle" controller.  The basic
+This is a very simple project to create a dual **paddle** controller.  The basic
 design is to use a pair of hall effects sensors attached to a 'paddle' dial and
 a pair of push buttons to recreate the classic paddle controllers common in the
 1980's on Apple II, Atari 2600 and other early home computers.  
@@ -51,6 +51,9 @@ STL model (OpenSCAD):
       </a>
    </p>
 
+`Interactive 3D view <http://3dviewer.net/#model=https://github.com/randall-frank/paddle-toy/blob/master/paddletoy.3mf>`_ of the STL model.
+
+
 Circuit:
 
 .. raw:: html
@@ -64,9 +67,9 @@ Partlist
 - Arduino Micro Pro - 16Mhz ATmega32u4 
 - AS5600 Magnetic Encoder
 - Pushbutton - panel mount, momentary contact, normally open
-- Screws: 8 M3 6mm, 1 M3 10mm
-- Bearing: 16mm O.D., 5mm I.D.
-- Axel: 5mm dia, 15mm long
+- Screws: 10 M3 6mm, 1 M3 6mm
+- Bearing: 11mm O.D., 5mm I.D.
+- Axel: 5mm dia, 20mm long
 - PLA filament
 - Wire
 
@@ -80,14 +83,15 @@ Building
 
 Print the **paddletoy.stl** file for the enclosure (it can be regenerated using the **paddle.scad file** using OpenSCAD if needed).  Program the Arduino with the **paddletoy/paddletoy.ino** file.  Solder a few wires, put the enclosure together, and you're done!
 
-TODO
+Any RC wheel with a 12mm hex can be used as the dial.  One is included in the project using the `Wheel Studio <https://randall-frank.github.io/wheel_studio/>`_ online tool.  Use the file **dial_params.json** as the input to the online tool and the output will be the file **dial.stl**.  This file is imported by the **paddle.scad** file to generate the final enclosure.
 
+TODO
 
 Things To Do
 ~~~~~~~~~~~~
-- Rewrite the OpenSCAD code for design 2.0
 - Handle a second input pair in the Arduino code
-
+- Consider reworking the Arduino code for non-blocking debouncing
+- Consider getting a USB ID via the `Open Registry <https://github.com/openmoko/openmoko-usb-oui>`_
 
 License
 -------

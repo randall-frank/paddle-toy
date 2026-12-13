@@ -1,0 +1,39 @@
+{
+  "fileFormatVersion": "1",
+  "parameterSets": {
+    "noname": {
+      "quality": "100",
+      "wheel_pin_hole_dia": "4.2",
+      "air_hole_dia": "0",
+      "air_hole_shroud_offset": "0.5",
+      "shroud_dia": "40",
+      "shroud_thickness": "1.5",
+      "shroud_width": "15",
+      "shroud_bevel": "0",
+      "chan_width": "5.7",
+      "chan_thickness": "1.5",
+      "chan_outer_height": "0",
+      "chan_inner_height": "0",
+      "hex_size": "12.3",
+      "hex_depth": "4",
+      "hub_dia": "16.8",
+      "hub_pininset_dia": "12",
+      "hub_pin_depth": "1",
+      "hub_cyl_depth": "6.7",
+      "hub_face_offset": "10",
+      "spoke_count": "8",
+      "spoke_duty": "1.0",
+      "spoke_shroud_offset": "0",
+      "spoke_shroud_width": "4",
+      "spoke_twist_shroud": "3",
+      "spoke_hub_width": "4",
+      "spoke_hub_offset": "0.0",
+      "spoke_twist_hub": "2",
+      "spoke_smooth_radius": "1.0",
+      "spoke_steps": "7",
+      "spoke_hole_count": "0",
+      "spoke_hole_dia": "2",
+      "eps": "0.1"
+    }
+  }
+}
