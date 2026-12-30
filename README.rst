@@ -37,7 +37,7 @@ Design
 
 The design is about as simple as can be.  A single Arduino is used with a pair of pushbuttons and a single hall effect sensor.  Using built-in pullups, only seven pads need be soldered.  
 
-Care must be taken when programming the microcontroller as once programmed, it will appear as a 'joystick' to the host.  The 'reset' pad (or button if the controller has one) can be used to reprogram the device if needed.  This design uses the hall effect board in 'analog' mode.  One may need to remove a resistor from the board to switch it into this mode.
+Care must be taken when programming the micro-controller as once programmed, it will appear as a 'joystick' to the host.  The 'reset' pad (or button if the controller has one) can be used to reprogram the device if needed.  This design uses the hall effect board in 'analog' mode.  One may need to remove a resistor from the board to switch it into this mode.
 
 
 Schematic View of the Device
@@ -58,7 +58,7 @@ The second part of the cam is optional.  A curved block will act as a stop for t
 The Case Model
 ^^^^^^^^^^^^^^
 
-This model was generated using OpenSCAD.  The source code can be downloaded `here. <https://github.com/randall-frank/paddle-toy/blob/master/paddle.scad>`_.  There are a lot of parameters to the model which can be modified as desired.   
+This model was generated using OpenSCAD.  The source code can be downloaded `here. <https://github.com/randall-frank/paddle-toy/raw/refs/heads/main/paddle.scad>`_.  There are a lot of parameters to the model which can be modified as desired.   
 
 One interesting note is that the model includes a "test strip" of holes of varying diameters.  These holes can be used to test the fit of the paddle in the slot.  Printers can have different tolerances and the test strip can be used to find the best fit.  There is need for a 5mm hole that should fit snugly and smaller holes for screws.
 
@@ -82,7 +82,7 @@ The OpenSCAD file includes models of the Arduino and hall effects sensor.  These
    </p>
 
 
-A `printable version <https://github.com/randall-frank/paddle-toy/blob/master/paddletoy_print.3mf>`_ of the 3D model from Bambu Studio.
+A `printable version <https://github.com/randall-frank/paddle-toy/raw/refs/heads/main/paddletoy_print.3mf>`_ of the 3D model from Bambu Studio.
 
 
 The Dial
@@ -129,10 +129,10 @@ Construct the lid of the enclosure. Place a bearing in the space on the top of t
 
 .. raw:: html
 
-   <div style="display:flex; gap: 10px;">
-     <img src="media/bearing.png" style="width:33%; height:auto; object-fit: cover;">
-     <img src="media/lid_top.png" style="width:33%; height:auto; object-fit: cover;">
-     <img src="media/lid_bottom.png" style="width:33%; height:auto; object-fit: cover;">
+   <div style="display:flex; gap: 10px; justify-content: center;">
+     <img src="media/bearing.png" style="width:25%; height:auto; object-fit: cover;">
+     <img src="media/lid_top.png" style="width:25%; height:auto; object-fit: cover;">
+     <img src="media/lid_bottom.png" style="width:25%; height:auto; object-fit: cover;">
    </div>
 
 
