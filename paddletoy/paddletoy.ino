@@ -1,6 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Randall Frank
 // SPDX-License-Identifier: MIT
 
+// Version history:
+//     30 Dec 2026 1.0.0  - Initial release
+
 #include <EEPROM.h>
 
 // Note: this is Arduino Joystick Library 2.1.1 by Matthew Heironimus
@@ -18,7 +21,7 @@ const int ANALOG_PIN0 = A0;
 const int BUTTON_PIN0 = A2;
 
 // Paddle 1
-const int ANALOG_PIN1 = A1;
+const int ANALOG_PIN1 = A1;  
 const int BUTTON_PIN1 = A3;
 
 // TODO: implement the second device (A1,A3)
@@ -30,9 +33,14 @@ const int ANGLE_CHANGE_THRESHOLD = 4;
 const unsigned long DEBOUNCE_DELAY_MS = 30;
 
 // Button state tracking (active LOW with INPUT_PULLUP)
-int lastRawButtonState = HIGH;
-int debouncedButtonState = HIGH;
-unsigned long lastDebounceTime = 0;
+// Button 0
+int lastRawButton0State = HIGH;
+int debouncedButton0State = HIGH;
+unsigned long debounceButton0Time = 0;
+// Button 1
+int lastRawButton1State = HIGH;
+int debouncedButton1State = HIGH;
+unsigned long debounceButton1Time = 0;
 
 // Angle state tracking
 int lastAngle = -1;
@@ -55,8 +63,12 @@ void setup() {
   pinMode(ANALOG_PIN1, INPUT);
   pinMode(BUTTON_PIN1, INPUT_PULLUP);
 
-  debouncedButtonState = digitalRead(BUTTON_PIN0);
-  lastRawButtonState = debouncedButtonState;
+  debouncedButton0State = digitalRead(BUTTON_PIN0);
+  lastRawButton0State = debouncedButton0State;
+
+  debouncedButton1State = digitalRead(BUTTON_PIN1);
+  lastRawButton1State = debouncedButton1State;
+  
   lastAngle = analogRead(ANALOG_PIN0);
 
   // Check to see if the 'zero' angles should be updated
@@ -71,48 +83,59 @@ void setup() {
   zeroAngle0 = zeroAngle0 & 0x03ff;
   zeroAngle1 = zeroAngle1 & 0x03ff;
 
-  // Init the Joystick library
+  // Init the Joystick USB library
   Joystick.setXAxisRange(0, 1023);
   Joystick.setYAxisRange(0, 1023);
   Joystick.begin(false);  // Use explicit sends...
 }
 
 void loop() {
+  // 1. Get the current time and check for button changes
   unsigned long now = millis();
-
-  // 1. Read and debounce pushbutton on A2
-  int rawButton = digitalRead(BUTTON_PIN0);
   bool buttonChanged = false;
 
-  if (rawButton != lastRawButtonState) {
-    lastDebounceTime = now;
-    lastRawButtonState = rawButton;
+  // 2. Read and debounce pushbutton on A2
+  int rawButton = digitalRead(BUTTON_PIN0);
+  if (rawButton != lastRawButton0State) {
+    debounceButton0Time = now;
+    lastRawButton0State = rawButton;
   }
-
-  if ((now - lastDebounceTime) >= DEBOUNCE_DELAY_MS) {
-    if (rawButton != debouncedButtonState) {
-      debouncedButtonState = rawButton;
+  if ((now - debounceButton0Time) >= DEBOUNCE_DELAY_MS) {
+    if (rawButton != debouncedButton0State) {
+      debouncedButton0State = rawButton;
       buttonChanged = true;
     }
   }
 
-  // 2. Read AS5600 analog value on A0 (0..1023)
+  // 3. Read and debounce pushbutton on A3
+  rawButton = digitalRead(BUTTON_PIN1);
+  if (rawButton != lastRawButton1State) {
+    debounceButton1Time = now;
+    lastRawButton1State = rawButton;
+  }
+  if ((now - debounceButton1Time) >= DEBOUNCE_DELAY_MS) {
+    if (rawButton != debouncedButton1State) {
+      debouncedButton1State = rawButton;
+      buttonChanged = true;
+    }
+  }
+
+  // 4. Read AS5600 analog value on A0 (0..1023)
   int currentAngle = analogRead(ANALOG_PIN0);
   int angleDelta = abs(currentAngle - lastAngle);
   bool angleChanged = (lastAngle < 0) || (angleDelta >= ANGLE_CHANGE_THRESHOLD);
 
-  // 3. Emit a USB message whenever angle value or debounced button state changes
+  // 5. Emit a USB message whenever angle value or debounced button state changes
   if (buttonChanged || angleChanged) {
     lastAngle = currentAngle;
 
     // Update the structure
     Joystick.setXAxis(remap(lastAngle, zeroAngle0));
     Joystick.setYAxis(remap(lastAngle, zeroAngle0));
-    Joystick.setButton(0, debouncedButtonState == LOW);
-    Joystick.setButton(1, debouncedButtonState == LOW);
+    Joystick.setButton(0, debouncedButton0State == LOW);
+    Joystick.setButton(1, debouncedButton1State == LOW);
     // Send it
     Joystick.sendState();
-
   }
 }
 

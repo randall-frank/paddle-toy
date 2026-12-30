@@ -1,6 +1,6 @@
 //
 // Version history:
-//     13 Dec 2026 1.00  - Initial release
+//     30 Dec 2026 1.0.0  - Initial release
 //
 // Permission is hereby granted, free of charge, to any person 
 // obtaining a copy of this software and associated documentation 
